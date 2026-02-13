@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ThreeCraft Clone</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="game-root"></div>
+    <div id="hud">
+      <div id="crosshair">+</div>
+      <div id="debug"></div>
+      <div id="status-bars">
+        <div id="hearts" class="status-row"></div>
+        <div id="hunger" class="status-row"></div>
+      </div>
+      <div id="hotbar"></div>
+      <div id="instructions">
+        <h1>ThreeCraft</h1>
+        <p>Click to lock mouse and play</p>
+        <p>WASD move, Space jump, Ctrl sprint</p>
+        <p>Left click break/attack, Right click place/eat, 1-9 select block, E inventory</p>
+        <button id="play-btn">Play</button>
+      </div>
+      <div id="inventory" class="hidden">
+        <div class="inventory-panel">
+          <div class="inventory-title">Inventory</div>
+          <div id="held-item-label" class="held-item-label">Cursor: Empty</div>
+          <div class="inventory-top">
+            <div class="craft-area">
+              <div id="craft-title" class="craft-title">Crafting 2x2</div>
+              <div class="craft-layout">
+                <div id="craft-grid"></div>
+                <div class="craft-arrow">-></div>
+                <div id="craft-result"></div>
+              </div>
+              <div id="craft-hint" class="craft-hint">Place items in the 2x2 grid, then click result.</div>
+            </div>
+          </div>
+          <div class="inventory-section-title">Backpack</div>
+          <div id="inventory-main-grid"></div>
+          <div class="inventory-section-title">Hotbar</div>
+          <div id="inventory-hotbar-grid"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

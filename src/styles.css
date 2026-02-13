@@ -1,0 +1,379 @@
+:root {
+  color-scheme: dark;
+  --hud-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --ui-bg: rgba(0, 0, 0, 0.45);
+  --ui-border: rgba(255, 255, 255, 0.25);
+  --ui-accent: #f0d58c;
+  --heart-full: #e15656;
+  --heart-empty: rgba(120, 40, 40, 0.65);
+  --hunger-full: #f0ad4e;
+  --hunger-empty: rgba(120, 90, 40, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#game-root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #88b9ff;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--hud-font);
+  user-select: none;
+}
+
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  text-shadow: 0 0 8px #000;
+  font-size: 20px;
+  line-height: 1;
+}
+
+#debug {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  min-width: 210px;
+  padding: 8px 10px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #f3f3f3;
+  backdrop-filter: blur(3px);
+}
+
+#hotbar {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+#status-bars {
+  position: absolute;
+  left: 18px;
+  bottom: 110px;
+  display: grid;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.status-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.heart,
+.hunger {
+  width: 18px;
+  height: 14px;
+  border-radius: 4px;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.heart.full {
+  background: var(--heart-full);
+}
+
+.heart.half {
+  background: linear-gradient(90deg, var(--heart-full) 50%, var(--heart-empty) 50%);
+}
+
+.heart.empty {
+  background: var(--heart-empty);
+}
+
+.hunger.full {
+  background: var(--hunger-full);
+}
+
+.hunger.half {
+  background: linear-gradient(90deg, var(--hunger-full) 50%, var(--hunger-empty) 50%);
+}
+
+.hunger.empty {
+  background: var(--hunger-empty);
+}
+
+.slot {
+  width: 56px;
+  height: 56px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  justify-items: center;
+  position: relative;
+  color: #fff;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.slot.active {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 14px rgba(240, 213, 140, 0.5);
+}
+
+.slot-num {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.slot-icon {
+  width: 34px;
+  height: 34px;
+  image-rendering: pixelated;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-size: cover;
+  background-position: center;
+  margin-top: 10px;
+}
+
+.slot-icon-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  object-fit: cover;
+}
+
+.slot-name {
+  margin-bottom: 4px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 9px;
+}
+
+.slot-count {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 4px #000;
+}
+
+.slot-disabled {
+  opacity: 0.35;
+  filter: grayscale(0.65);
+  pointer-events: none;
+}
+
+#inventory {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.inventory-panel {
+  width: min(92vw, 920px);
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: rgba(10, 10, 10, 0.82);
+  padding: 14px;
+}
+
+.held-item-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 10px;
+}
+
+.inventory-title,
+.craft-title,
+.inventory-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e5e5e5;
+  margin-bottom: 10px;
+}
+
+.craft-title {
+  margin-top: 0;
+}
+
+.inventory-section-title {
+  margin-top: 12px;
+}
+
+.inventory-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.craft-layout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.craft-arrow {
+  color: #dfdfdf;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+#craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#craft-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.craft-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+#inventory-main-grid,
+#inventory-hotbar-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#inventory-main-grid .slot,
+#inventory-hotbar-grid .slot,
+#craft-grid .slot,
+#craft-result .slot {
+  width: auto;
+  min-height: 56px;
+}
+
+#craft-result .slot {
+  border-color: rgba(116, 202, 128, 0.6);
+}
+
+#craft-result .slot:hover {
+  box-shadow: 0 0 12px rgba(116, 202, 128, 0.45);
+}
+
+#instructions {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 500px);
+  padding: 20px 20px 16px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.68);
+  text-align: center;
+  pointer-events: auto;
+  backdrop-filter: blur(4px);
+}
+
+#instructions h1 {
+  margin: 0 0 8px;
+  letter-spacing: 0.08em;
+}
+
+#instructions p {
+  margin: 6px 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+#play-btn {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: linear-gradient(180deg, #3e9f4f, #2f6e37);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+#play-btn:hover {
+  filter: brightness(1.07);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  #debug {
+    font-size: 11px;
+    min-width: 180px;
+  }
+
+  .slot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .slot-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  #status-bars {
+    left: 12px;
+    bottom: 92px;
+  }
+
+  .heart,
+  .hunger {
+    width: 14px;
+    height: 11px;
+  }
+
+  #inventory-main-grid .slot,
+  #inventory-hotbar-grid .slot,
+  #craft-grid .slot,
+  #craft-result .slot {
+    min-height: 44px;
+  }
+
+  .craft-layout {
+    align-items: flex-start;
+  }
+}
